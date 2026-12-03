@@ -229,5 +229,95 @@
       "round": 17,
       "arrivedRound": 17
     }
+  ],
+  "allocationWire": [
+    {
+      "id": "w-a",
+      "kind": "staged",
+      "relay": "R3",
+      "boot": "r3-now",
+      "mode": "slot",
+      "round": 14,
+      "slots": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "w-b",
+      "kind": "active",
+      "relay": "R3",
+      "boot": "r3-now",
+      "mode": "slot",
+      "round": 14,
+      "slots": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "w-c",
+      "kind": "staged",
+      "relay": "R2",
+      "boot": "r2-now",
+      "mode": "legacy",
+      "round": 15
+    },
+    {
+      "id": "w-d",
+      "kind": "withdraw",
+      "relay": "R3",
+      "boot": "r3-now",
+      "prior": "w-a",
+      "round": 15
+    }
+  ],
+  "coverageNeed": [
+    {
+      "terminal": "wall-A",
+      "rounds": [
+        14,
+        15,
+        16
+      ],
+      "floor": "north"
+    },
+    {
+      "terminal": "wall-C",
+      "rounds": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "floor": "south"
+    }
+  ],
+  "visitors": [
+    {
+      "worker": "H7",
+      "rounds": [
+        14,
+        16
+      ],
+      "floors": [
+        "north",
+        "south"
+      ]
+    },
+    {
+      "worker": "H9",
+      "rounds": [
+        15,
+        17
+      ],
+      "floors": [
+        "south"
+      ]
+    }
   ]
 }

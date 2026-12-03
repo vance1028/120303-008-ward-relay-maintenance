@@ -17,6 +17,8 @@ test('现场来件包含用于联调的字段关系', () => {
   assert.ok(input.roundChecks.some(row => row.kind === 'visit'));
   assert.equal(input.maintenance.filter(event => event.kind === 'request').length, 2);
   assert.ok(input.links.filter(row => row.to === 'R3' && row.from.startsWith('wall-')).length === 2);
+  assert.equal(new Set(input.allocationWire.filter(row=>row.kind==='staged').map(row=>row.mode)).size,2);
+  assert.ok(input.visitors.some(row=>row.floors.length>1 && input.coverageNeed.every(need=>need.rounds.includes(row.rounds[0]))));
 });
 
 test('消息保持资料顺序并原样送达本机接收端', async t => {
