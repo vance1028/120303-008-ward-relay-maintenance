@@ -1,0 +1,184 @@
+{
+  "terminals": [
+    {
+      "id": "wall-A",
+      "awake": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "wall-B",
+      "awake": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "wall-C",
+      "awake": [
+        2,
+        4
+      ]
+    }
+  ],
+  "relays": [
+    {
+      "id": "R1",
+      "boot": "r1-old",
+      "budget": 3,
+      "committed": 2
+    },
+    {
+      "id": "R2",
+      "boot": "r2-now",
+      "budget": 4,
+      "committed": 3
+    },
+    {
+      "id": "R3",
+      "boot": "r3-now",
+      "budget": 5,
+      "committed": 0
+    }
+  ],
+  "links": [
+    {
+      "from": "wall-A",
+      "to": "R1",
+      "forward": [
+        0
+      ],
+      "reverse": [
+        4
+      ],
+      "boot": "r1-old"
+    },
+    {
+      "from": "R1",
+      "to": "desk",
+      "forward": [
+        1
+      ],
+      "reverse": [
+        3
+      ],
+      "boot": "r1-old"
+    },
+    {
+      "from": "wall-A",
+      "to": "R2",
+      "forward": [
+        0
+      ],
+      "reverse": [
+        4
+      ],
+      "boot": "r2-now"
+    },
+    {
+      "from": "R2",
+      "to": "R3",
+      "forward": [
+        2
+      ],
+      "reverse": [
+        3
+      ],
+      "boot": "r2-now"
+    },
+    {
+      "from": "R3",
+      "to": "desk",
+      "forward": [
+        1
+      ],
+      "reverse": [
+        2
+      ],
+      "boot": "r3-now"
+    },
+    {
+      "from": "wall-B",
+      "to": "R2",
+      "forward": [
+        1
+      ],
+      "reverse": [
+        5
+      ],
+      "boot": "r2-now"
+    },
+    {
+      "from": "R2",
+      "to": "desk",
+      "forward": [
+        2
+      ],
+      "reverse": [
+        4
+      ],
+      "boot": "r2-now"
+    },
+    {
+      "from": "wall-C",
+      "to": "R3",
+      "forward": [
+        2
+      ],
+      "reverse": [
+        4
+      ],
+      "boot": "r3-now"
+    }
+  ],
+  "maintenance": [
+    {
+      "id": "m12",
+      "kind": "request",
+      "relay": "R1",
+      "rounds": [
+        12,
+        16
+      ]
+    },
+    {
+      "id": "m12-off",
+      "kind": "power-off",
+      "relay": "R1",
+      "boot": "r1-old",
+      "round": 13
+    },
+    {
+      "id": "m12-on",
+      "kind": "battery-replaced",
+      "relay": "R1",
+      "boot": "r1-new",
+      "round": 15
+    }
+  ],
+  "roundChecks": [
+    {
+      "relay": "R1",
+      "terminal": "wall-A",
+      "kind": "visit",
+      "round": 14
+    },
+    {
+      "relay": "R1",
+      "terminal": "wall-A",
+      "kind": "radio",
+      "boot": "r1-old",
+      "round": 12,
+      "arrivedRound": 16
+    },
+    {
+      "relay": "R1",
+      "terminal": "wall-A",
+      "kind": "radio",
+      "boot": "r1-new",
+      "round": 17,
+      "arrivedRound": 17
+    }
+  ]
+}
