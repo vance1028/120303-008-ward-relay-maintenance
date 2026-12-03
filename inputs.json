@@ -17,6 +17,7 @@
     {
       "id": "wall-C",
       "awake": [
+        0,
         2,
         4
       ]
@@ -97,8 +98,7 @@
       "from": "R3",
       "to": "desk",
       "forward": [
-        1,
-        3
+        1
       ],
       "reverse": [
         2
@@ -131,7 +131,7 @@
       "from": "wall-C",
       "to": "R3",
       "forward": [
-        2
+        0
       ],
       "reverse": [
         4
