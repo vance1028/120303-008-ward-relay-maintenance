@@ -15,6 +15,8 @@ test('现场来件包含用于联调的字段关系', () => {
   assert.ok(input.links.some(a => input.links.some(b => a.to === b.from && Math.min(...a.forward) > Math.max(...b.forward))));
   assert.ok(input.roundChecks.some(row => row.kind === 'radio' && input.maintenance.some(work => work.kind === 'battery-replaced' && work.relay === row.relay && work.boot !== row.boot && work.round <= row.arrivedRound)));
   assert.ok(input.roundChecks.some(row => row.kind === 'visit'));
+  assert.equal(input.maintenance.filter(event => event.kind === 'request').length, 2);
+  assert.ok(input.links.filter(row => row.to === 'R3' && row.from.startsWith('wall-')).length === 2);
 });
 
 test('消息保持资料顺序并原样送达本机接收端', async t => {

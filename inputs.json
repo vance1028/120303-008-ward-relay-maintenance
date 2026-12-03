@@ -38,8 +38,14 @@
     {
       "id": "R3",
       "boot": "r3-now",
-      "budget": 5,
+      "budget": 3,
       "committed": 0
+    },
+    {
+      "id": "R4",
+      "boot": "r4-old",
+      "budget": 2,
+      "committed": 2
     }
   ],
   "links": [
@@ -91,7 +97,8 @@
       "from": "R3",
       "to": "desk",
       "forward": [
-        1
+        1,
+        3
       ],
       "reverse": [
         2
@@ -116,7 +123,7 @@
         2
       ],
       "reverse": [
-        4
+        3
       ],
       "boot": "r2-now"
     },
@@ -130,6 +137,39 @@
         4
       ],
       "boot": "r3-now"
+    },
+    {
+      "from": "wall-A",
+      "to": "R3",
+      "forward": [
+        0
+      ],
+      "reverse": [
+        4
+      ],
+      "boot": "r3-now"
+    },
+    {
+      "from": "wall-C",
+      "to": "R4",
+      "forward": [
+        2
+      ],
+      "reverse": [
+        4
+      ],
+      "boot": "r4-old"
+    },
+    {
+      "from": "R4",
+      "to": "desk",
+      "forward": [
+        3
+      ],
+      "reverse": [
+        1
+      ],
+      "boot": "r4-old"
     }
   ],
   "maintenance": [
@@ -155,6 +195,15 @@
       "relay": "R1",
       "boot": "r1-new",
       "round": 15
+    },
+    {
+      "id": "m14",
+      "kind": "request",
+      "relay": "R4",
+      "rounds": [
+        14,
+        18
+      ]
     }
   ],
   "roundChecks": [
