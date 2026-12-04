@@ -7,6 +7,9 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "start": "node server.mjs",
+    "plan": "node tools/plan.mjs inputs.json",
+    "plan:json": "node tools/plan.mjs inputs.json --json"
   }
 }

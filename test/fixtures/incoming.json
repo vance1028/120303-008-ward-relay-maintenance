@@ -1,0 +1,13 @@
+{
+  "roundChecks": [
+    {
+      "id": "fixture-rc-c-r18",
+      "relay": "R4",
+      "terminal": "wall-C",
+      "kind": "radio",
+      "boot": "r4-new",
+      "round": 18,
+      "arrivedRound": 18
+    }
+  ]
+}
